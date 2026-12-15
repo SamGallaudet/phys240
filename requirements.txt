@@ -1,0 +1,9 @@
+# Versions used for the reported runs (Python 3.14.7, CUDA GPU).
+torch==2.13.0
+torchvision==0.28.0
+open_clip_torch==4.2.2
+numpy==2.5.2
+pandas==3.0.5
+matplotlib==3.11.1
+pillow==12.3.0
+gdown            # only for downloading the DeepAugment+AugMix checkpoint from Google Drive (notebook step 5)

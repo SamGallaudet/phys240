@@ -1,0 +1,15 @@
+# Large artefacts that live in the work directory (~/domain_gen by default), not in the repo:
+# DomainNet images (~9.5 GB zipped), model checkpoints (~0.7 GB), cached features (~22 GB), per-image predictions.
+domainnet/
+ckpts/
+feats/
+feats_quick/
+preds/
+*.npz
+*.pth
+*.pth.tar
+*.zip
+
+__pycache__/
+*.pyc
+.ipynb_checkpoints/

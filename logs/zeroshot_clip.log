@@ -1,0 +1,17 @@
+image embeddings
+  real_test: encoded 52041 images in 128s -> feats/clip_rn50_zeroshot/real_test.npz
+  clipart_test: encoded 14604 images in 35s -> feats/clip_rn50_zeroshot/clipart_test.npz
+  sketch_test: encoded 20916 images in 55s -> feats/clip_rn50_zeroshot/sketch_test.npz
+text classifiers
+
+Top-1 / top-5 accuracy (%), DomainNet test splits
+                             real_top1  real_top5  clipart_top1  clipart_top5  sketch_top1  sketch_top5  clipart_vs_real  sketch_vs_real
+model                                                                                                                                   
+tv_resnet50                       78.9       93.3          32.6          50.6         23.0         38.3             41.3            29.1
+clip_rn50                         83.1       95.6          40.6          61.2         32.2         51.9             48.8            38.7
+clip_rn50_attnpool                84.4       96.4          46.4          69.5         40.9         63.3             54.9            48.4
+clip_rn50_zeroshot_photo          76.5       92.3          50.8          74.3         46.8         69.8             66.4            61.2
+clip_rn50_zeroshot_ensemble       78.4       93.4          54.3          76.8         49.9         72.7             69.2            63.6
+clip_rn50_zeroshot_domain         76.8       92.5          55.2          77.7         49.9         72.3             71.9            65.0
+
+wrote results_zeroshot.csv, results_zeroshot_per_class.csv, results_zeroshot_vs_probe.csv, results_zeroshot.png in /shared/home/sag7673/domain_gen

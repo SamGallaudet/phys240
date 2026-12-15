@@ -1,0 +1,160 @@
+== baselines probe
+tv_resnet18          real-trained  wd=1.0  3 seeds  50 s
+  tv_resnet18          real   real 75.0+-0.0 [74.7,75.4] bal 73.4  clipart 29.4+-0.1 [28.7,30.1] bal 28.4  sketch 19.8+-0.0 [19.3,20.3] bal 19.2
+tv_resnet34          real-trained  wd=1.0  3 seeds  44 s
+  tv_resnet34          real   real 76.8+-0.0 [76.5,77.2] bal 75.2  clipart 32.8+-0.0 [32.0,33.5] bal 31.9  sketch 22.9+-0.0 [22.4,23.5] bal 22.5
+tv_resnet101         real-trained  wd=3.0  3 seeds  45 s
+  tv_resnet101         real   real 79.7+-0.0 [79.4,80.1] bal 78.4  clipart 35.3+-0.0 [34.5,36.1] bal 34.3  sketch 25.4+-0.1 [24.8,25.9] bal 24.7
+tv_resnet152         real-trained  wd=3.0  3 seeds  44 s
+  tv_resnet152         real   real 80.2+-0.0 [79.9,80.6] bal 78.8  clipart 36.6+-0.0 [35.7,37.3] bal 35.6  sketch 25.4+-0.0 [24.8,25.9] bal 24.6
+
+saved results_probe_stats.csv, results_probe_per_class.csv, results_probe_pairwise.csv
+== feature analysis
+linear CKA on photos:
+                     tv_resnet50  deepaug_augmix   sin  sin_in  mocov2  dino  clip_rn50  clip_rn50_attnpool  tv_resnet18  tv_resnet34  tv_resnet101  tv_resnet152
+tv_resnet50                1.00            0.82  0.64    0.82    0.52  0.61       0.62                0.53         0.75         0.77          0.81          0.80
+deepaug_augmix             0.82            1.00  0.70    0.82    0.55  0.62       0.66                0.56         0.76         0.78          0.80          0.80
+sin                        0.64            0.70  1.00    0.69    0.46  0.52       0.54                0.45         0.63         0.62          0.62          0.61
+sin_in                     0.82            0.82  0.69    1.00    0.51  0.56       0.60                0.53         0.73         0.76          0.78          0.78
+mocov2                     0.52            0.55  0.46    0.51    1.00  0.61       0.58                0.47         0.51         0.50          0.50          0.50
+dino                       0.61            0.62  0.52    0.56    0.61  1.00       0.63                0.45         0.58         0.57          0.59          0.58
+clip_rn50                  0.62            0.66  0.54    0.60    0.58  0.63       1.00                0.75         0.58         0.59          0.61          0.60
+clip_rn50_attnpool         0.53            0.56  0.45    0.53    0.47  0.45       0.75                1.00         0.50         0.52          0.53          0.53
+tv_resnet18                0.75            0.76  0.63    0.73    0.51  0.58       0.58                0.50         1.00         0.75          0.72          0.71
+tv_resnet34                0.77            0.78  0.62    0.76    0.50  0.57       0.59                0.52         0.75         1.00          0.76          0.76
+tv_resnet101               0.81            0.80  0.62    0.78    0.50  0.59       0.61                0.53         0.72         0.76          1.00          0.82
+tv_resnet152               0.80            0.80  0.61    0.78    0.50  0.58       0.60                0.53         0.71         0.76          0.82          1.00
+linear CKA on sketches:
+                     tv_resnet50  deepaug_augmix   sin  sin_in  mocov2  dino  clip_rn50  clip_rn50_attnpool  tv_resnet18  tv_resnet34  tv_resnet101  tv_resnet152
+tv_resnet50                1.00            0.72  0.44    0.71    0.60  0.61       0.44                0.36         0.69         0.70          0.75          0.75
+deepaug_augmix             0.72            1.00  0.54    0.72    0.62  0.57       0.47                0.41         0.67         0.68          0.72          0.71
+sin                        0.44            0.54  1.00    0.57    0.39  0.37       0.38                0.32         0.44         0.45          0.45          0.44
+sin_in                     0.71            0.72  0.57    1.00    0.55  0.54       0.44                0.39         0.65         0.67          0.69          0.68
+mocov2                     0.60            0.62  0.39    0.55    1.00  0.75       0.56                0.42         0.58         0.58          0.62          0.59
+dino                       0.61            0.57  0.37    0.54    0.75  1.00       0.56                0.41         0.57         0.57          0.62          0.59
+clip_rn50                  0.44            0.47  0.38    0.44    0.56  0.56       1.00                0.71         0.43         0.45          0.47          0.46
+clip_rn50_attnpool         0.36            0.41  0.32    0.39    0.42  0.41       0.71                1.00         0.36         0.39          0.40          0.39
+tv_resnet18                0.69            0.67  0.44    0.65    0.58  0.57       0.43                0.36         1.00         0.71          0.66          0.66
+tv_resnet34                0.70            0.68  0.45    0.67    0.58  0.57       0.45                0.39         0.71         1.00          0.69          0.69
+tv_resnet101               0.75            0.72  0.45    0.69    0.62  0.62       0.47                0.40         0.66         0.69          1.00          0.76
+tv_resnet152               0.75            0.71  0.44    0.68    0.59  0.59       0.46                0.39         0.66         0.69          0.76          1.00
+tv_resnet50          sketch: cos(same) 0.418  cos(other) 0.017  margin 0.401  NCM acc 33.0%   clipart: cos(same) 0.484 NCM 47.8%
+deepaug_augmix       sketch: cos(same) 0.495  cos(other) 0.017  margin 0.478  NCM acc 45.2%   clipart: cos(same) 0.543 NCM 55.9%
+sin                  sketch: cos(same) 0.611  cos(other) 0.008  margin 0.603  NCM acc 73.9%   clipart: cos(same) 0.592 NCM 66.1%
+sin_in               sketch: cos(same) 0.504  cos(other) 0.012  margin 0.492  NCM acc 49.0%   clipart: cos(same) 0.521 NCM 54.2%
+mocov2               sketch: cos(same) 0.362  cos(other) 0.065  margin 0.297  NCM acc 13.0%   clipart: cos(same) 0.381 NCM 18.8%
+dino                 sketch: cos(same) 0.274  cos(other) 0.026  margin 0.249  NCM acc 12.5%   clipart: cos(same) 0.318 NCM 17.1%
+clip_rn50            sketch: cos(same) 0.391  cos(other) 0.025  margin 0.366  NCM acc 27.8%   clipart: cos(same) 0.439 NCM 28.7%
+clip_rn50_attnpool   sketch: cos(same) 0.507  cos(other) 0.016  margin 0.491  NCM acc 65.5%   clipart: cos(same) 0.548 NCM 68.1%
+tv_resnet18          sketch: cos(same) 0.416  cos(other) 0.020  margin 0.396  NCM acc 28.4%   clipart: cos(same) 0.481 NCM 47.0%
+tv_resnet34          sketch: cos(same) 0.435  cos(other) 0.013  margin 0.421  NCM acc 37.4%   clipart: cos(same) 0.501 NCM 49.9%
+tv_resnet101         sketch: cos(same) 0.435  cos(other) 0.015  margin 0.420  NCM acc 35.9%   clipart: cos(same) 0.505 NCM 51.0%
+tv_resnet152         sketch: cos(same) 0.449  cos(other) 0.015  margin 0.435  NCM acc 39.7%   clipart: cos(same) 0.522 NCM 53.9%
+tv_resnet50          photo-vs-sketch   n=10: 66.2  n=50: 71.8  n=200: 72.8  n=1000: 78.7  n=5000: 88.1
+Traceback (most recent call last):
+  File "/shared/home/sag7673/domain_gen/feature_analysis.py", line 126, in <module>
+    io = torch.tensor(r.choice(len(Xo_tr), n, replace=False), device=Xtr.device)
+                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "numpy/random/_generator.pyx", line 925, in numpy.random._generator.Generator.choice
+ValueError: Cannot take a larger sample than population when replace is False
+== few-shot
+tv_resnet50          k=0    (     0 sketches)  sketch 23.0+-0.0  real 79.0
+tv_resnet50          k=1    (   345 sketches)  sketch 24.0+-0.1  real 78.9
+tv_resnet50          k=2    (   690 sketches)  sketch 25.0+-0.1  real 78.9
+tv_resnet50          k=5    (  1725 sketches)  sketch 27.2+-0.1  real 79.0
+tv_resnet50          k=10   (  3447 sketches)  sketch 29.8+-0.2  real 78.9
+tv_resnet50          k=20   (  6845 sketches)  sketch 33.3+-0.1  real 78.8
+tv_resnet50          k=50   ( 16365 sketches)  sketch 38.7+-0.1  real 78.6
+tv_resnet50          k=all  ( 48212 sketches)  sketch 46.3+-0.0  real 78.0
+  tv_resnet50 done in 146 s
+deepaug_augmix       k=0    (     0 sketches)  sketch 29.6+-0.0  real 79.8
+deepaug_augmix       k=1    (   345 sketches)  sketch 31.3+-0.0  real 79.8
+deepaug_augmix       k=2    (   690 sketches)  sketch 32.7+-0.1  real 79.8
+deepaug_augmix       k=5    (  1725 sketches)  sketch 35.8+-0.3  real 79.9
+deepaug_augmix       k=10   (  3447 sketches)  sketch 39.1+-0.1  real 79.8
+deepaug_augmix       k=20   (  6845 sketches)  sketch 43.0+-0.1  real 79.7
+deepaug_augmix       k=50   ( 16365 sketches)  sketch 48.3+-0.0  real 79.6
+deepaug_augmix       k=all  ( 48212 sketches)  sketch 54.9+-0.0  real 79.1
+  deepaug_augmix done in 134 s
+sin                  k=0    (     0 sketches)  sketch 30.2+-0.0  real 71.3
+sin                  k=1    (   345 sketches)  sketch 30.6+-0.1  real 71.4
+sin                  k=2    (   690 sketches)  sketch 31.1+-0.0  real 71.4
+sin                  k=5    (  1725 sketches)  sketch 32.3+-0.1  real 71.3
+sin                  k=10   (  3447 sketches)  sketch 34.1+-0.2  real 71.3
+sin                  k=20   (  6845 sketches)  sketch 36.7+-0.0  real 71.3
+sin                  k=50   ( 16365 sketches)  sketch 41.0+-0.1  real 71.1
+sin                  k=all  ( 48212 sketches)  sketch 47.9+-0.0  real 70.4
+  sin done in 117 s
+sin_in               k=0    (     0 sketches)  sketch 27.0+-0.0  real 78.2
+sin_in               k=1    (   345 sketches)  sketch 28.1+-0.1  real 78.2
+sin_in               k=2    (   690 sketches)  sketch 29.2+-0.2  real 78.2
+sin_in               k=5    (  1725 sketches)  sketch 31.6+-0.1  real 78.2
+sin_in               k=10   (  3447 sketches)  sketch 34.2+-0.0  real 78.2
+sin_in               k=20   (  6845 sketches)  sketch 38.0+-0.1  real 78.1
+sin_in               k=50   ( 16365 sketches)  sketch 43.2+-0.2  real 77.9
+sin_in               k=all  ( 48212 sketches)  sketch 50.4+-0.0  real 77.3
+  sin_in done in 102 s
+mocov2               k=0    (     0 sketches)  sketch 20.6+-0.0  real 77.5
+mocov2               k=1    (   345 sketches)  sketch 22.2+-0.1  real 77.6
+mocov2               k=2    (   690 sketches)  sketch 23.5+-0.1  real 77.5
+mocov2               k=5    (  1725 sketches)  sketch 26.6+-0.1  real 77.5
+mocov2               k=10   (  3447 sketches)  sketch 30.2+-0.1  real 77.5
+mocov2               k=20   (  6845 sketches)  sketch 34.5+-0.1  real 77.4
+mocov2               k=50   ( 16365 sketches)  sketch 40.6+-0.1  real 77.3
+mocov2               k=all  ( 48212 sketches)  sketch 49.5+-0.1  real 76.9
+  mocov2 done in 102 s
+dino                 k=0    (     0 sketches)  sketch 19.8+-0.0  real 80.7
+dino                 k=1    (   345 sketches)  sketch 21.7+-0.0  real 80.7
+dino                 k=2    (   690 sketches)  sketch 23.3+-0.1  real 80.7
+dino                 k=5    (  1725 sketches)  sketch 26.9+-0.2  real 80.7
+dino                 k=10   (  3447 sketches)  sketch 31.0+-0.2  real 80.7
+dino                 k=20   (  6845 sketches)  sketch 35.5+-0.1  real 80.7
+dino                 k=50   ( 16365 sketches)  sketch 42.2+-0.1  real 80.6
+dino                 k=all  ( 48212 sketches)  sketch 50.5+-0.0  real 80.1
+  dino done in 102 s
+clip_rn50            k=0    (     0 sketches)  sketch 32.2+-0.0  real 83.1
+clip_rn50            k=1    (   345 sketches)  sketch 35.2+-0.2  real 83.1
+clip_rn50            k=2    (   690 sketches)  sketch 37.4+-0.1  real 83.2
+clip_rn50            k=5    (  1725 sketches)  sketch 41.0+-0.1  real 83.1
+clip_rn50            k=10   (  3447 sketches)  sketch 44.5+-0.3  real 83.2
+clip_rn50            k=20   (  6845 sketches)  sketch 48.4+-0.2  real 83.2
+clip_rn50            k=50   ( 16365 sketches)  sketch 53.7+-0.1  real 83.0
+clip_rn50            k=all  ( 48212 sketches)  sketch 60.9+-0.0  real 82.6
+  clip_rn50 done in 102 s
+clip_rn50_attnpool   k=0    (     0 sketches)  sketch 40.9+-0.0  real 84.4
+clip_rn50_attnpool   k=1    (   345 sketches)  sketch 42.7+-0.1  real 84.4
+clip_rn50_attnpool   k=2    (   690 sketches)  sketch 43.9+-0.1  real 84.4
+clip_rn50_attnpool   k=5    (  1725 sketches)  sketch 46.7+-0.1  real 84.4
+clip_rn50_attnpool   k=10   (  3447 sketches)  sketch 49.3+-0.1  real 84.4
+clip_rn50_attnpool   k=20   (  6845 sketches)  sketch 52.0+-0.1  real 84.3
+clip_rn50_attnpool   k=50   ( 16365 sketches)  sketch 56.4+-0.1  real 84.2
+clip_rn50_attnpool   k=all  ( 48212 sketches)  sketch 62.0+-0.0  real 83.8
+  clip_rn50_attnpool done in 101 s
+saved results_fewshot.csv, results_fewshot.png
+== plots
+/shared/home/sag7673/domain_gen/plot_on_the_line.py:144: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  R["mean_residual"] = R.mean(1)
+baseline line (logit): sketch = 0.974 * photo + -2.440   fitted on ['tv_resnet18', 'tv_resnet34', 'tv_resnet50', 'tv_resnet101', 'tv_resnet152']
+                          model          probe  real_top1  sketch_top1  sketch_predicted_by_line  effective_robustness_pts
+0                   tv_resnet50  photo-trained      0.790        0.230                     0.240                    -1.050
+1                deepaug_augmix  photo-trained      0.798        0.296                     0.249                     4.621
+2                           sin  photo-trained      0.713        0.302                     0.175                    12.692
+3                        sin_in  photo-trained      0.782        0.270                     0.232                     3.799
+4                        mocov2  photo-trained      0.775        0.206                     0.226                    -1.973
+5                          dino  photo-trained      0.807        0.198                     0.260                    -6.176
+6                     clip_rn50  photo-trained      0.831        0.322                     0.291                     3.034
+7            clip_rn50_attnpool  photo-trained      0.844        0.409                     0.311                     9.843
+8                   tv_resnet18  photo-trained      0.750        0.198                     0.203                    -0.449
+9                   tv_resnet34  photo-trained      0.768        0.229                     0.219                     1.045
+10                 tv_resnet101  photo-trained      0.797        0.254                     0.248                     0.553
+11                 tv_resnet152  photo-trained      0.802        0.254                     0.254                    -0.057
+12     clip_rn50_zeroshot_photo      zero-shot      0.765        0.468                     0.216                    25.214
+13  clip_rn50_zeroshot_ensemble      zero-shot      0.784        0.499                     0.234                    26.477
+14    clip_rn50_zeroshot_domain      zero-shot      0.768        0.499                     0.219                    28.040
+per-class baseline line (logit): sketch = 0.541 * photo + -2.880
+classes that transfer worst (mean logit residual over models): ['dresser', 'nail', 'lightning', 'star', 'peas', 'apple', 'pizza', 'bandage', 'ceiling_fan', 'waterslide', 'sun', 'cow']
+classes that transfer best: ['zebra', 'mosquito', 'flamingo', 'hexagon', 'postcard', 'nose', 'eye', 'bicycle', 'feather', 'pineapple', 'brain', 'harp']
+saved results_on_the_line.png, results_on_the_line_per_class.png, results_effective_robustness.csv, results_per_class_transfer.csv
+saved results_probe_stats.png
+wrote RESULTS.md
+ALLDONE

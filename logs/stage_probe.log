@@ -1,0 +1,97 @@
+models: ['tv_resnet50', 'deepaug_augmix', 'sin', 'sin_in', 'mocov2', 'dino', 'clip_rn50'] | quick=False | feats in /shared/home/sag7673/domain_gen/feats | workers 8
+Using cache found in /shared/home/sag7673/.cache/torch/hub/facebookresearch_dino_main
+/shared/courseSharedFolders/172928outer/172928/physics240_gpu/lib/python3.14/site-packages/torchvision/models/_utils.py:207: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/shared/courseSharedFolders/172928outer/172928/physics240_gpu/lib/python3.14/site-packages/torchvision/models/_utils.py:222: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=None`.
+  warnings.warn(msg)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  real_train: 7,424/120,906 images, 7 models, 70 s
+  real_train: 16,384/120,906 images, 7 models, 131 s
+  real_train: 25,344/120,906 images, 7 models, 192 s
+  real_train: 34,304/120,906 images, 7 models, 253 s
+  real_train: 43,264/120,906 images, 7 models, 314 s
+  real_train: 52,224/120,906 images, 7 models, 376 s
+  real_train: 61,184/120,906 images, 7 models, 437 s
+  real_train: 70,144/120,906 images, 7 models, 498 s
+  real_train: 79,104/120,906 images, 7 models, 560 s
+  real_train: 88,064/120,906 images, 7 models, 621 s
+  real_train: 97,024/120,906 images, 7 models, 683 s
+  real_train: 105,984/120,906 images, 7 models, 744 s
+  real_train: 114,944/120,906 images, 7 models, 805 s
+real_train     120906 images x 7 models     872 s
+Using cache found in /shared/home/sag7673/.cache/torch/hub/facebookresearch_dino_main
+/shared/courseSharedFolders/172928outer/172928/physics240_gpu/lib/python3.14/site-packages/torchvision/models/_utils.py:207: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/shared/courseSharedFolders/172928outer/172928/physics240_gpu/lib/python3.14/site-packages/torchvision/models/_utils.py:222: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=None`.
+  warnings.warn(msg)
+  real_test: 7,936/52,041 images, 7 models, 66 s
+  real_test: 16,896/52,041 images, 7 models, 126 s
+  real_test: 25,856/52,041 images, 7 models, 186 s
+  real_test: 34,816/52,041 images, 7 models, 246 s
+  real_test: 43,776/52,041 images, 7 models, 307 s
+real_test       52041 images x 7 models     372 s
+Using cache found in /shared/home/sag7673/.cache/torch/hub/facebookresearch_dino_main
+  clipart_test: 7,936/14,604 images, 7 models, 67 s
+clipart_test    14604 images x 7 models     115 s
+Using cache found in /shared/home/sag7673/.cache/torch/hub/facebookresearch_dino_main
+  sketch_test: 7,936/20,916 images, 7 models, 63 s
+  sketch_test: 17,152/20,916 images, 7 models, 125 s
+sketch_test     20916 images x 7 models     155 s
+tv_resnet50     stage 1 ( 256-d)  real 0.374  clipart 0.083  sketch 0.040  wd=0.0  50 s
+tv_resnet50     stage 2 ( 512-d)  real 0.559  clipart 0.157  sketch 0.085  wd=0.0  35 s
+tv_resnet50     stage 3 (1024-d)  real 0.762  clipart 0.325  sketch 0.212  wd=1.0  36 s
+tv_resnet50     stage 4 (2048-d)  real 0.789  clipart 0.325  sketch 0.230  wd=3.0  37 s
+deepaug_augmix  stage 1 ( 256-d)  real 0.390  clipart 0.092  sketch 0.043  wd=0.0  35 s
+deepaug_augmix  stage 2 ( 512-d)  real 0.563  clipart 0.176  sketch 0.091  wd=0.0  35 s
+deepaug_augmix  stage 3 (1024-d)  real 0.754  clipart 0.365  sketch 0.249  wd=1.0  37 s
+deepaug_augmix  stage 4 (2048-d)  real 0.798  clipart 0.406  sketch 0.295  wd=3.0  37 s
+sin             stage 1 ( 256-d)  real 0.361  clipart 0.079  sketch 0.037  wd=0.001  35 s
+sin             stage 2 ( 512-d)  real 0.518  clipart 0.149  sketch 0.074  wd=0.0  36 s
+sin             stage 3 (1024-d)  real 0.699  clipart 0.310  sketch 0.224  wd=1.0  36 s
+sin             stage 4 (2048-d)  real 0.713  clipart 0.350  sketch 0.302  wd=3.0  37 s
+sin_in          stage 1 ( 256-d)  real 0.375  clipart 0.082  sketch 0.038  wd=0.0  35 s
+sin_in          stage 2 ( 512-d)  real 0.546  clipart 0.155  sketch 0.084  wd=0.001  36 s
+sin_in          stage 3 (1024-d)  real 0.743  clipart 0.330  sketch 0.230  wd=1.0  36 s
+sin_in          stage 4 (2048-d)  real 0.781  clipart 0.354  sketch 0.270  wd=3.0  76 s
+mocov2          stage 1 ( 256-d)  real 0.395  clipart 0.091  sketch 0.044  wd=0.0  35 s
+mocov2          stage 2 ( 512-d)  real 0.576  clipart 0.169  sketch 0.109  wd=0.1  36 s
+mocov2          stage 3 (1024-d)  real 0.739  clipart 0.293  sketch 0.211  wd=1.0  36 s
+mocov2          stage 4 (2048-d)  real 0.775  clipart 0.280  sketch 0.206  wd=1.0  50 s
+dino            stage 1 ( 256-d)  real 0.390  clipart 0.086  sketch 0.041  wd=0.0  35 s
+dino            stage 2 ( 512-d)  real 0.552  clipart 0.150  sketch 0.086  wd=0.01  36 s
+dino            stage 3 (1024-d)  real 0.737  clipart 0.266  sketch 0.177  wd=1.0  36 s
+dino            stage 4 (2048-d)  real 0.807  clipart 0.289  sketch 0.199  wd=3.0  67 s
+clip_rn50       stage 1 ( 256-d)  real 0.426  clipart 0.088  sketch 0.049  wd=0.0  36 s
+clip_rn50       stage 2 ( 512-d)  real 0.597  clipart 0.167  sketch 0.099  wd=0.0  35 s
+clip_rn50       stage 3 (1024-d)  real 0.772  clipart 0.333  sketch 0.239  wd=1.0  36 s
+clip_rn50       stage 4 (2048-d)  real 0.831  clipart 0.406  sketch 0.321  wd=3.0  47 s
+saved /shared/home/sag7673/domain_gen/results_stages.csv
+             model  stage   dim  weight_decay  real_top1  real_top5  clipart_top1  clipart_top5  sketch_top1  sketch_top5  clipart_vs_real  sketch_vs_real
+0      tv_resnet50      1   256         0.000   0.374013   0.619915      0.083059      0.185086     0.039826     0.102266         0.222076        0.106483
+1      tv_resnet50      2   512         0.000   0.558848   0.782825      0.156875      0.303068     0.084959     0.190189         0.280711        0.152025
+2      tv_resnet50      3  1024         1.000   0.761976   0.915643      0.324569      0.513626     0.212278     0.368187         0.425956        0.278588
+3      tv_resnet50      4  2048         3.000   0.789147   0.933168      0.325390      0.506163     0.229872     0.383152         0.412332        0.291292
+4   deepaug_augmix      1   256         0.000   0.390115   0.637305      0.092372      0.202958     0.043221     0.108003         0.236781        0.110789
+5   deepaug_augmix      2   512         0.000   0.563287   0.787033      0.176048      0.325185     0.091079     0.202333         0.312537        0.161691
+6   deepaug_augmix      3  1024         1.000   0.753502   0.912972      0.364763      0.560874     0.248853     0.425368         0.484090        0.330261
+7   deepaug_augmix      4  2048         3.000   0.797506   0.938222      0.405711      0.597302     0.295468     0.463999         0.508725        0.370490
+8              sin      1   256         0.001   0.360658   0.610057      0.078814      0.183785     0.036766     0.096051         0.218528        0.101942
+9              sin      2   512         0.000   0.518207   0.751042      0.149480      0.287661     0.073676     0.164898         0.288456        0.142174
+10             sin      3  1024         1.000   0.698641   0.879806      0.310326      0.507532     0.223896     0.401463         0.444185        0.320473
+11             sin      4  2048         3.000   0.713341   0.890490      0.350315      0.554506     0.301635     0.486326         0.491090        0.422848
+12          sin_in      1   256         0.000   0.375147   0.624296      0.082375      0.187346     0.038344     0.099302         0.219580        0.102210
+13          sin_in      2   512         0.001   0.546262   0.775120      0.154889      0.301630     0.084481     0.186365         0.283544        0.154653
+14          sin_in      3  1024         1.000   0.742780   0.906055      0.330320      0.524856     0.229728     0.401845         0.444709        0.309282
+15          sin_in      4  2048         3.000   0.781499   0.930305      0.353739      0.546357     0.269793     0.439998         0.452641        0.345225
+16          mocov2      1   256         0.000   0.395400   0.642935      0.091071      0.202136     0.043890     0.106856         0.230326        0.111001
+17          mocov2      2   512         0.100   0.576219   0.796314      0.168789      0.323336     0.108721     0.228055         0.292926        0.188679
+18          mocov2      3  1024         1.000   0.738572   0.904153      0.292591      0.479458     0.211465     0.372920         0.396158        0.286316
+19          mocov2      4  2048         1.000   0.775177   0.926616      0.279718      0.443098     0.205584     0.345286         0.360844        0.265209
+20            dino      1   256         0.000   0.390500   0.636498      0.086209      0.196316     0.040591     0.103653         0.220766        0.103946
+21            dino      2   512         0.010   0.551604   0.775542      0.149685      0.298001     0.085963     0.191815         0.271363        0.155842
+22            dino      3  1024         1.000   0.736650   0.901097      0.266091      0.443098     0.176802     0.329078         0.361218        0.240009
+23            dino      4  2048         3.000   0.807229   0.939644      0.289441      0.456587     0.198556     0.344856         0.358562        0.245973
+24       clip_rn50      1   256         0.000   0.426433   0.671509      0.088332      0.195494     0.048862     0.118809         0.207141        0.114583
+25       clip_rn50      2   512         0.000   0.597260   0.812648      0.167078      0.318269     0.099445     0.212373         0.279740        0.166503
+26       clip_rn50      3  1024         1.000   0.772084   0.925885      0.333265      0.539236     0.238526     0.421926         0.431644        0.308937
+27       clip_rn50      4  2048         3.000   0.831095   0.956208      0.405574      0.611819     0.321381     0.518598         0.488000        0.386696
