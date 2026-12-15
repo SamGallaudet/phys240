@@ -54,7 +54,6 @@ requirements.txt           package versions used
 | `results_on_the_line*.png`, `results_effective_robustness.csv`, `results_per_class_transfer.csv` | `plot_on_the_line.py` | accuracy on the line and residuals |
 | `results_cka_real.csv`, `results_cka_sketch.csv`, `results_alignment*.csv`, `results_domain_classifier.csv`, `results_features.png` | `feature_analysis.py` | feature comparisons |
 | `results_fewshot.csv/.png` | `fewshot_sketch.py` | photo probe + k sketches per class |
-| `results_*_quick.*` | notebook with `QUICK = True` | pipeline check on a subset; not used in the report |
 
 ## Reproducing
 
